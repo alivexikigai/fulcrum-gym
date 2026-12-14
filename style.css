@@ -1,0 +1,604 @@
+
+body {
+    background-color: #101010;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding-top: 0;
+}
+
+h1 {
+    font-size: 60px;
+    letter-spacing: 8px;
+    color: #7a33ff;
+    margin-top: 100px;
+}
+
+h2 {
+    font-size: 36px;
+}
+
+p {
+    color: #aaaaaa;
+    font-size: 20px;
+}
+
+button {
+    background-color: #3336ff;
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #0e00cc;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    background-color: #181818;
+    border-bottom: 1px solid #303030;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #9147ff;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #9147ff;
+}
+
+.hero {
+    min-height: 85vh;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.9),
+            rgba(0, 0, 0, 0.3)
+        ),
+        url("images/gym.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    text-align: left;
+    padding: 0 8%;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tagline {
+    color: #a78bfa;
+    font-size: 14px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 90px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: white;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #9147ff;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #cccccc;
+    max-width: 500px;
+}
+
+.hero button {
+    background-color: #7737ed;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    background-color: #9147ff;
+    transform: translateY(-3px);
+}
+
+.benefits {
+    padding: 90px 8%;
+    background-color: #101010;
+    text-align: center;
+}
+
+.benefits h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 20px 0 50px;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.benefit-card {
+    background-color: #191919;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 40px 25px;
+    transition: 0.3s;
+}
+
+.benefit-card h3 {
+    font-size: 48px;
+    color: #9147ff;
+    margin: 0;
+}
+
+.benefit-card h4 {
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+.benefit-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #aaaaaa;
+}
+
+.benefit-card:hover {
+    transform: translateY(-8px);
+    border-color: #9147ff;
+}
+
+@media (max-width: 768px) {
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}
+html {
+    scroll-behavior: smooth;
+}
+
+.memberships {
+    padding: 90px 8%;
+    background-color: #141414;
+    text-align: center;
+}
+
+.memberships h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin: 20px 0;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 60px;
+}
+
+.pricing-card {
+    position: relative;
+    background-color: #191919;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 40px 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: 0.3s;
+}
+
+.pricing-card h3 {
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+.price {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.price span {
+    font-size: 15px;
+    font-weight: normal;
+    color: #aaaaaa;
+}
+
+.pricing-card ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin: 25px 0;
+}
+
+.pricing-card li {
+    padding: 12px 0;
+    color: #cccccc;
+    border-bottom: 1px solid #303030;
+}
+
+.pricing-card li::before {
+    content: "✓";
+    color: #a78bfa;
+    margin-right: 10px;
+}
+
+.pricing-card button {
+    margin-top: auto;
+    background-color: transparent;
+    border: 1px solid #9147ff;
+    width: 100%;
+    padding: 15px;
+    transition: 0.3s;
+}
+
+.pricing-card button:hover {
+    background-color: #9147ff;
+}
+
+.pricing-card.featured {
+    border: 2px solid #9147ff;
+    background: linear-gradient(
+        145deg, #282036, #191919
+    );
+}
+
+.featured .price {
+    color: #a78bfa;
+}
+
+.featured button {
+    background-color: #7737ed;
+}
+
+.popular {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #7737ed;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    border-color: #9147ff;
+}
+
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+#registration-modal {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 450px;
+    background-color: #191919;
+    color: white;
+    border: 1px solid #9147ff;
+    border-radius: 12px;
+    padding: 35px;
+    text-align: left;
+}
+
+#registration-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: transparent;
+    font-size: 28px;
+    padding: 5px;
+}
+
+.close-modal:hover {
+    background: transparent;
+    color: #9147ff;
+}
+
+#selected-plan {
+    color: #a78bfa;
+    font-size: 16px;
+}
+
+#registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+#registration-form input {
+    padding: 14px;
+    background-color: #101010;
+    border: 1px solid #444444;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+}
+
+#registration-form input:focus {
+    outline: 2px solid #9147ff;
+}
+
+#registration-form button {
+    background-color: #7737ed;
+    margin-top: 15px;
+}
+
+.contact {
+    padding: 90px 8%;
+    background-color: #101010;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 20px 0;
+}
+
+.contact h2 span {
+    color: #9147ff;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.contact-card {
+    background-color: #191919;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 35px 20px;
+    transition: 0.3s;
+}
+
+.contact-card h3 {
+    color: #a78bfa;
+    font-size: 24px;
+}
+
+.contact-card p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.contact-card:hover {
+    border-color: #9147ff;
+    transform: translateY(-5px);
+}
+
+.footer {
+    background-color: #0a0a0a;
+    border-top: 1px solid #303030;
+    padding: 50px 8% 25px;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 15px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.footer-links a {
+    color: #aaaaaa;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #9147ff;
+}
+
+.footer .copyright {
+    border-top: 1px solid #252525;
+    padding-top: 25px;
+    font-size: 13px;
+    color: #888888;
+}
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle:hover {
+    background: transparent;
+    color: #9147ff;
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #181818;
+        flex-direction: column;
+        padding: 25px;
+        gap: 25px;
+        z-index: 100;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 75vh;
+        padding: 40px 6%;
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 9vw, 48px);
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .tagline {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .benefits,
+    .memberships,
+    .contact {
+        padding: 60px 6%;
+    }
+
+    .contact-card {
+        overflow-wrap: anywhere;
+    }
+
+}
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(24, 24, 24, 0.95);
+    backdrop-filter: blur(12px);
+}
+
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+.reveal {
+    opacity: 0;
+    translate: 0 30px;
+    transition: opacity 0.7s ease,
+                translate 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-content {
+    animation: heroEntrance 1s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content {
+        animation: none;
+    }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-card {
+        overflow-wrap: anywhere;
+    }
+
+    .pricing-card {
+        padding: 30px 15px;
+    }
+
+    .pricing-card h3 {
+        font-size: 17px;
+    }
+}
