@@ -99,3 +99,63 @@ revealElements.forEach(function (element) {
     observer.observe(element);
 
 });
+
+const year = document.getElementById("year");
+year.textContent = new Date().getFullYear();
+// Calculate discounted annual membership price
+
+function calculatePrice(monthlyPrice, discountRate) {
+    const annualPrice = monthlyPrice * 12;
+    const discount = annualPrice * discountRate;
+    const finalPrice = annualPrice - discount;
+
+    return finalPrice;
+}
+// Membership pricing toggle
+
+const monthlyBtn = document.getElementById("monthly-btn");
+const yearlyBtn = document.getElementById("yearly-btn");
+monthlyBtn.addEventListener("click", function () {
+
+    yearlyBtn.classList.remove("active");
+    monthlyBtn.classList.add("active");
+
+    yearlyBtn.setAttribute("aria-pressed", "false");
+    monthlyBtn.setAttribute("aria-pressed", "true");
+
+    updatePrices(false);
+
+});
+
+yearlyBtn.addEventListener("click", function () {
+
+    yearlyBtn.classList.add("active");
+    monthlyBtn.classList.remove("active");
+
+    yearlyBtn.setAttribute("aria-pressed", "true");
+    monthlyBtn.setAttribute("aria-pressed", "false");
+
+    updatePrices(true);
+
+});
+// Update membership prices
+
+function updatePrices(isYearly) {
+
+    const prices = document.querySelectorAll(".pricing-card .price");
+
+    prices.forEach(function (price) {
+
+        const monthlyPrice = Number(price.dataset.monthly);
+
+        if (isYearly) {
+            price.innerHTML =
+                `€${calculatePrice(monthlyPrice, 0.20)}<span>/year</span>`;
+        } else {
+            price.innerHTML =
+                `€${monthlyPrice}<span>/month</span>`;
+        }
+
+    });
+
+}
