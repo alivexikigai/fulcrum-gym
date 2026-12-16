@@ -178,13 +178,9 @@
         </div>
 
         <div class="contact-card">
-          <h3>Call Us</h3>
-          <p>
-            <p>+382 6X XXX XXX</p>
-          </p>
-        </div>
-      </div>
-    </section>
+    <h3>Call Us</h3>
+    <p>+382 6X XXX XXX</p>
+</div>
 
     <footer class="footer">
       <div class="logo">FULCRUM GYM</div>
@@ -203,27 +199,52 @@
       </p>
     </footer>
 
-    <dialog id="registration-modal">
-      <button type="button" class="close-modal">×</button>
+   <dialog id="registration-modal"
+        aria-label="Membership registration">
+     <button type="button" class="close-modal"
+        aria-label="Close registration window">
+    ×
+</button>
 
       <h2>START YOUR JOURNEY</h2>
 
       <p id="selected-plan"></p>
 
-      <form id="registration-form">
-        <label for="name">Full Name</label>
-        <input type="text" id="name" placeholder="Enter your name" required />
+      <form id="registration-form" novalidate>
 
-        <label for="email">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="Enter your email"
-          required
-        />
+    <label for="name">Full Name</label>
 
-        <button type="submit">Submit Application</button>
-      </form>
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        aria-describedby="name-error"
+        required
+    >
+
+    <p class="error-message" id="name-error"
+       aria-live="polite"></p>
+
+    <label for="email">Email Address</label>
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        aria-describedby="email-error"
+        required
+    >
+
+    <p class="error-message" id="email-error"
+       aria-live="polite"></p>
+
+    <button type="submit">
+        Submit Application
+    </button>
+
+</form>
     </dialog>
 
     <script src="script.js"></script>
